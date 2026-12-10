@@ -151,9 +151,9 @@ impl From<couleur_rs::Error> for Error
 //         Error::DateTimeError(e.to_string())
 //     }
 // }
-impl From<sanitation::Error<'_>> for Error
+impl From<sanitation::Error> for Error
 {
-    fn from(e: sanitation::Error<'_>) -> Self
+    fn from(e: sanitation::Error) -> Self
     {
         Error::RuntimeError(e.to_string())
     }

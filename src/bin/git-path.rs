@@ -1,8 +1,5 @@
-use git_bandolier::Exit;
-use git_bandolier::cli::commands::PathOpt;
-use git_bandolier::dispatch::ParserDispatcher;
+use git_bandolier::{Exit, cli::commands::PathParser, dispatch::ParserDispatcher};
 
-fn main() -> Exit
-{
-    PathOpt::main()
+fn main() -> Exit {
+    PathParser::main()
 }

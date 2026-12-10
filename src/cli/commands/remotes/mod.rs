@@ -1,2 +1,2 @@
-pub mod opts;
-pub use opts::RemotesOpt;
+pub mod parser;
+pub use parser::RemotesParser;

@@ -1,5 +1,5 @@
-pub(crate) mod opts;
-pub use opts::QuickCommitListOpt;
+pub mod parser;
+pub use parser::QuickCommitListParser;
 
-pub(crate) mod command;
-pub use command::{QuickCommitCommand, QuickCommitOpt};
+pub mod command;
+pub use command::{QuickCommitCommand, QuickCommitParser};

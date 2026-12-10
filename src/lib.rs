@@ -1,20 +1,36 @@
 #![allow(unused)]
-pub mod errors;
-pub use errors::{Error, Exit, Result};
-pub mod dispatch;
+
+#[doc(hidden)] pub mod errors;
+#[doc(inline)] pub use errors::{Error, Exit, Result};
+
+#[doc(hidden)] pub mod dispatch;
+#[doc(inline)]
 pub use dispatch::{ArgsDispatcher, ParserDispatcher, SubcommandDispatcher};
 
-pub mod util;
-pub use util::{discover_git_repo, get_string_color_rgb, sha1_hash_hex};
+#[doc(hidden)] pub mod util;
+#[doc(inline)] pub use util::{discover_git_repo, get_string_color_rgb, sha1_hash_hex};
 
-pub mod models;
-pub use models::Context;
+#[doc(hidden)] pub mod models;
+#[doc(inline)] pub use models::Context;
 
-pub mod cli;
+#[doc(hidden)] pub mod cli;
+#[doc(inline)]
 pub use cli::{
-    BranchesOpt, Cli, Command, CommitDatedCommand, CommitDatedDirOpt,
-    CommitDatedFileOpt, CommitDatedOpt, CommitDatedSharedOpt,
-    GitRepoAutoDiscover, MangenOpt, PathOpt, PathSharedOpt, QuickCommitCommand,
-    QuickCommitListOpt, QuickCommitOpt, RemotesOpt, SwitchCommand,
-    SwitchDirOpt, SwitchFileOpt, SwitchOpt, SwitchSharedOpt,
+    BranchesParser,
+    ClapToggle,
+    Cli,
+    DisplayStaged,
+    GitRepoAutoDiscover,
+    MainCommand,
+    MangenParser,
+    NamedBranchInfo,
+    PathParser,
+    PathSharedParser,
+    QuickCommitCommand,
+    QuickCommitListParser,
+    QuickCommitParser,
+    RemotesParser,
+    StatusParser,
+    ToggleAdded,
+    valid_directory,
 };

@@ -1,5 +1,2 @@
 pub mod command;
-pub use command::PathOpt;
-
-pub mod shared;
-pub use shared::PathSharedOpt;
+pub use command::PathParser;

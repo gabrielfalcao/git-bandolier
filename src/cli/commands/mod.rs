@@ -1,27 +1,18 @@
-pub mod switch;
-pub use switch::{
-    SwitchCommand, SwitchDirOpt, SwitchFileOpt, SwitchOpt, SwitchSharedOpt,
-};
+#[doc(hidden)] pub mod branches;
+#[doc(inline)] pub use branches::{BranchesParser, NamedBranchInfo};
 
-pub mod branches;
-pub use branches::BranchesOpt;
+#[doc(hidden)] pub mod path;
+#[doc(inline)] pub use path::PathParser;
 
-pub mod commit_dated;
-pub use commit_dated::{
-    CommitDatedCommand, CommitDatedDirOpt, CommitDatedFileOpt, CommitDatedOpt,
-    CommitDatedSharedOpt,
-};
+#[doc(hidden)] pub mod quick_commit;
+#[doc(inline)]
+pub use quick_commit::{QuickCommitCommand, QuickCommitListParser, QuickCommitParser};
 
-pub mod path;
-pub use path::{PathOpt, PathSharedOpt};
+#[doc(hidden)] pub mod remotes;
+#[doc(inline)] pub use remotes::RemotesParser;
 
-pub mod quick_commit;
-pub use quick_commit::{
-    QuickCommitCommand, QuickCommitListOpt, QuickCommitOpt,
-};
+#[doc(hidden)] pub mod mangen;
+#[doc(inline)] pub use mangen::{MangenParser, valid_directory};
 
-pub(crate) mod remotes;
-pub use remotes::RemotesOpt;
-
-pub(crate) mod mangen;
-pub use mangen::MangenOpt;
+#[doc(hidden)] pub mod st;
+#[doc(inline)] pub use st::{DisplayStaged, StatusParser, ToggleAdded};

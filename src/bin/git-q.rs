@@ -1,8 +1,5 @@
-use git_bandolier::Exit;
-use git_bandolier::cli::commands::CommitDatedOpt;
-use git_bandolier::dispatch::ParserDispatcher;
+use git_bandolier::{Exit, cli::commands::QuickCommitParser, dispatch::ParserDispatcher};
 
-fn main() -> Exit
-{
-    CommitDatedOpt::main()
+fn main() -> Exit {
+    QuickCommitParser::main()
 }

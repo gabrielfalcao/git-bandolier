@@ -1,6 +1,8 @@
 
 # TODO
 
+- [ ] command `git q` (`git quick-commit`) commits each file setting the commit date to the file modified date and accepts a command-line option to prefix the commit message
+
 - [ ] command `git fixtimes` essentially runs `path fix times` on
       every file in order to set the mtime to ctime
 

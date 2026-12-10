@@ -1,13 +1,25 @@
-pub mod commands;
+#[doc(hidden)] pub mod commands;
+#[doc(inline)]
 pub use commands::{
-    BranchesOpt, CommitDatedCommand, CommitDatedDirOpt, CommitDatedFileOpt,
-    CommitDatedOpt, CommitDatedSharedOpt, MangenOpt, PathOpt, PathSharedOpt,
-    QuickCommitCommand, QuickCommitListOpt, QuickCommitOpt, RemotesOpt,
-    SwitchCommand, SwitchDirOpt, SwitchFileOpt, SwitchOpt, SwitchSharedOpt,
+    BranchesParser,
+    DisplayStaged,
+    MangenParser,
+    NamedBranchInfo,
+    PathParser,
+    QuickCommitCommand,
+    QuickCommitListParser,
+    QuickCommitParser,
+    RemotesParser,
+    StatusParser,
+    ToggleAdded,
+    valid_directory,
 };
 
-pub mod main;
-pub use main::{Cli, Command};
+#[doc(hidden)] pub mod main;
+#[doc(inline)] pub use main::{Cli, MainCommand};
 
-pub(crate) mod traits;
-pub use traits::GitRepoAutoDiscover;
+#[doc(hidden)] pub mod traits;
+#[doc(inline)] pub use traits::{ClapToggle, GitRepoAutoDiscover};
+
+#[doc(hidden)] pub mod shared;
+#[doc(inline)] pub use shared::PathSharedParser;

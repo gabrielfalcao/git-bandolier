@@ -1,3 +1,6 @@
+#[doc(hidden)] pub mod current_branch;
+#[doc(inline)] pub use current_branch::CurrentBranchParser;
+
 #[doc(hidden)] pub mod branches;
 #[doc(inline)] pub use branches::{BranchesParser, NamedBranchInfo};
 

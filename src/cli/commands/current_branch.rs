@@ -14,12 +14,24 @@ impl CurrentBranchParser {
         Ok(Repository::discover::<Path>(Path::cwd().into())?)
     }
 }
+fn get_current_branch(repo: &Repository) -> Result<Option<String>, Error> {
+    let head = repo.head()?;
+
+    // Ensure HEAD actually points to a branch rather than a detached commit or tag
+    if head.is_branch() {
+        Ok(head.shorthand().map(|s| s.to_string()))
+    } else {
+        // Detached HEAD state
+        Ok(None)
+    }
+}
 
 impl ParserDispatcher<Error> for CurrentBranchParser {
     fn dispatch(&self) -> Result<()> {
-        let git = self.git_repo()?;
-        if let Ok(git.branch()) {
-
+        let repo = self.git_repo()?;
+        match get_current_branch(&repo)? {
+            Some(branch) => println!("{}", branch),
+            None => eprintln!("HEAD is detached (not on a branch)"),
         }
         Ok(())
     }

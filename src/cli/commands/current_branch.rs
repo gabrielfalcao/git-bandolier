@@ -14,7 +14,7 @@ impl CurrentBranchParser {
         Ok(Repository::discover::<Path>(Path::cwd().into())?)
     }
 }
-fn get_current_branch(repo: &Repository) -> Result<Option<String>, Error> {
+fn get_current_branch(repo: &Repository) -> Result<Option<String>> {
     let head = repo.head()?;
 
     // Ensure HEAD actually points to a branch rather than a detached commit or tag

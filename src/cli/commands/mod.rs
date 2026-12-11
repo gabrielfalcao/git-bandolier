@@ -19,3 +19,11 @@ pub use quick_commit::{QuickCommitCommand, QuickCommitListParser, QuickCommitPar
 
 #[doc(hidden)] pub mod st;
 #[doc(inline)] pub use st::{DisplayStaged, StatusParser, ToggleAdded};
+
+#[doc(hidden)] pub mod commit_dated;
+#[doc(inline)]
+pub use commit_dated::{
+    CommitDatedCommand,
+    CommitDatedOpt,
+    CommitDatedSharedOpt,
+};

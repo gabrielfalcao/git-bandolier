@@ -2,6 +2,10 @@
 #[doc(inline)]
 pub use commands::{
     BranchesParser,
+    CommitDatedCommand,
+    CommitDatedOpt,
+    CommitDatedSharedOpt,
+    CurrentBranchParser,
     DisplayStaged,
     MangenParser,
     NamedBranchInfo,

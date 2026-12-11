@@ -46,7 +46,6 @@ or
 git list-branches
 ```
 
-
 #### Creating a local branch
 
 ```shell
@@ -59,6 +58,18 @@ git br new-branch
 git br -D new-branch
 ```
 
+#### Print the current branch name
+
+```shell
+git bn
+```
+
+or
+
+```shell
+git branch-name
+```
+
 
 ### `git remotes`
 
@@ -67,4 +78,11 @@ lists remotes
 
 ```shell
 git remotes
+```
+
+
+#### Print Status of Repository
+
+```shell
+git st
 ```

@@ -22,7 +22,7 @@ pub use cli::{
     CommitDatedCommand,
     CommitDatedOpt,
     CommitDatedSharedOpt,
-    CurrentBranchParser,
+    BranchNameParser,
     DisplayStaged,
     GitRepoAutoDiscover,
     MainCommand,

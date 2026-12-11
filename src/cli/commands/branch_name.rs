@@ -7,9 +7,9 @@ use iocore::Path;
 use crate::{Error, Result, dispatch::ParserDispatcher, get_string_color_rgb};
 
 #[derive(Parser, Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub struct CurrentBranchParser {}
+pub struct BranchNameParser {}
 
-impl CurrentBranchParser {
+impl BranchNameParser {
     pub fn git_repo(&self) -> Result<Repository> {
         Ok(Repository::discover::<Path>(Path::cwd().into())?)
     }
@@ -26,7 +26,7 @@ fn get_current_branch(repo: &Repository) -> Result<Option<String>> {
     }
 }
 
-impl ParserDispatcher<Error> for CurrentBranchParser {
+impl ParserDispatcher<Error> for BranchNameParser {
     fn dispatch(&self) -> Result<()> {
         let repo = self.git_repo()?;
         match get_current_branch(&repo)? {

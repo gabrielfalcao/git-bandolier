@@ -1,7 +1,7 @@
 use clap::{Parser, Subcommand};
 use git_bandolier::cli::commands::{
+    BranchNameParser,
     BranchesParser,
-
     PathParser,
     QuickCommitParser,
     RemotesParser,
@@ -39,6 +39,8 @@ pub enum Command {
     Path(PathParser),
     QuickCommit(QuickCommitParser),
     Branches(BranchesParser),
+    Bn(BranchNameParser),
+    BranchName(BranchNameParser),
     // Ignore(IgnoreOpt),
     ListBranches(BranchesParser),
     Br(BranchesParser),
@@ -60,6 +62,8 @@ impl SubcommandDispatcher<Error> for Command {
             // Command::Ignore(op) => op.dispatch()?,
             Command::ListBranches(op) => op.dispatch()?,
             Command::Q(op) => op.dispatch()?,
+            Command::Bn(op) => op.dispatch()?,
+            Command::BranchName(op) => op.dispatch()?,
         }
         Ok(())
     }

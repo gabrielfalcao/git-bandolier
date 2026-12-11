@@ -1,5 +1,5 @@
-#[doc(hidden)] pub mod current_branch;
-#[doc(inline)] pub use current_branch::CurrentBranchParser;
+#[doc(hidden)] pub mod branch_name;
+#[doc(inline)] pub use branch_name::BranchNameParser;
 
 #[doc(hidden)] pub mod branches;
 #[doc(inline)] pub use branches::{BranchesParser, NamedBranchInfo};
@@ -22,8 +22,4 @@ pub use quick_commit::{QuickCommitCommand, QuickCommitListParser, QuickCommitPar
 
 #[doc(hidden)] pub mod commit_dated;
 #[doc(inline)]
-pub use commit_dated::{
-    CommitDatedCommand,
-    CommitDatedOpt,
-    CommitDatedSharedOpt,
-};
+pub use commit_dated::{CommitDatedCommand, CommitDatedOpt, CommitDatedSharedOpt};

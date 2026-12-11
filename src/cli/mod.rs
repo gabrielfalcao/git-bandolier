@@ -1,11 +1,11 @@
 #[doc(hidden)] pub mod commands;
 #[doc(inline)]
 pub use commands::{
+    BranchNameParser,
     BranchesParser,
     CommitDatedCommand,
     CommitDatedOpt,
     CommitDatedSharedOpt,
-    CurrentBranchParser,
     DisplayStaged,
     MangenParser,
     NamedBranchInfo,
